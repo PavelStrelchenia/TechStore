@@ -78,11 +78,11 @@ const Footer = () => {
                         </div>
 
                         <div>
-                            <h3 className="mb-4 text-sm font-semibold">Shop</h3>
-                            <ul className="flex flex-col gap-3 text-sm text-white/55">
+                            <h3 className="mb-4 text-[15px] font-semibold">Shop</h3>
+                            <ul className="flex flex-col gap-3 text-[15px] text-white/65">
                                 <li>
                                     <Link
-                                        href="/products"
+                                        href="/shop"
                                         className="transition-colors hover:text-white"
                                     >
                                         All products
@@ -119,7 +119,7 @@ const Footer = () => {
                             <h3 className="mb-4 text-sm font-semibold">
                                 Customer support
                             </h3>
-                            <ul className="flex flex-col gap-3 text-sm text-white/55">
+                            <ul className="flex flex-col gap-3 text-[15px] text-white/65">
                                 <li>
                                     <Link
                                         href="/help-center"
@@ -159,7 +159,7 @@ const Footer = () => {
                             <h3 className="mb-4 text-sm font-semibold">
                                 Company
                             </h3>
-                            <ul className="flex flex-col gap-3 text-sm text-white/55">
+                            <ul className="flex flex-col gap-3 text-[15px] text-white/65">
                                 <li>
                                     <Link
                                         href="/about"

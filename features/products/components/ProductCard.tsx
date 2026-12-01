@@ -1,35 +1,42 @@
+"use client";
+
 import { Heart, Star } from "lucide-react";
 import Image from "next/image";
-import Button from "@/components/ui/Button";
+import Link from "next/link";
+
 import type { Product } from "../types/product";
 
-type ProductCardProps = Omit<Product, "id">;
+import { useCartStore } from "@/features/cart/store/cartStore";
 
-const ProductCard = ({
-    newStatus,
-    like,
-    imageSrc,
-    title,
-    rating,
-    price,
-    reviewCount,
-}: ProductCardProps) => {
+type ProductCardProps = Product;
+
+const ProductCard = (product: ProductCardProps) => {
+    const addItem = useCartStore((state) => state.addItem);
+
+    const productHref = `/products/${product.id}`;
+
     return (
         <article className="relative flex h-full w-full min-w-0 flex-col rounded-xl border border-[#EAEAEA] bg-white p-3 transition-shadow duration-200 hover:shadow-md sm:p-4">
             <div className="relative flex aspect-[4/3] w-full items-center justify-center sm:aspect-[5/4]">
-                {newStatus && (
-                    <span className="absolute left-0 top-0 rounded-md bg-[#F0F0F2] px-2 py-1 text-[11px] font-semibold text-[#171717]">
+                {product.newStatus && (
+                    <span className="absolute left-0 top-0 z-10 rounded-md bg-[#F0F0F2] px-2 py-1 text-[11px] font-semibold text-[#171717]">
                         New
                     </span>
                 )}
 
-                <Image
-                    src={imageSrc}
-                    alt={title}
-                    width={160}
-                    height={100}
-                    className="h-auto max-h-[125px] w-full max-w-[190px] object-contain sm:max-h-[140px]"
-                />
+                <Link
+                    href={productHref}
+                    aria-label={`View ${product.title} details`}
+                    className="flex h-full w-full items-center justify-center"
+                >
+                    <Image
+                        src={product.imageSrc}
+                        alt={product.title}
+                        width={160}
+                        height={100}
+                        className="h-auto max-h-[125px] w-full max-w-[190px] object-contain sm:max-h-[140px]"
+                    />
+                </Link>
 
                 <button
                     type="button"
@@ -39,38 +46,57 @@ const ProductCard = ({
                     <Heart
                         size={19}
                         strokeWidth={1.7}
-                        fill={like ? "red" : "none"}
-                        stroke={like ? "red" : "currentColor"}
+                        fill={product.like ? "red" : "none"}
+                        stroke={product.like ? "red" : "currentColor"}
                     />
                 </button>
             </div>
 
             <div className="mt-3 flex flex-1 flex-col">
-                <h3 className="min-h-10 text-sm font-semibold leading-5 text-[#171717] line-clamp-2 sm:text-[15px]">
-                    {title}
-                </h3>
+                <Link
+                    href={productHref}
+                    className="min-h-10 text-[15px] font-semibold leading-5 text-[#171717] line-clamp-2 transition-colors hover:text-[#2860FF] sm:text-base"
+                >
+                    {product.title}
+                </Link>
 
-                <div className="mt-3 flex items-center gap-1.5 text-xs text-text-secondary">
+                <div className="mt-3 flex items-center gap-1.5 text-sm text-text-secondary">
                     <Star
-                        size={14}
+                        size={15}
                         fill="#F5B544"
                         stroke="#F5B544"
                         aria-hidden="true"
                     />
-                    <span className="font-medium text-[#171717]">{rating}</span>
-                    <span>({reviewCount})</span>
+                    <span className="font-medium text-[#171717]">
+                        {product.rating}
+                    </span>
+                    <span>({product.reviewCount})</span>
                 </div>
 
-                <div className="mt-3 text-base font-bold text-[#171717]">
+                <div className="mt-4 mb-4 text-lg font-bold text-[#171717]">
                     {new Intl.NumberFormat("en-US", {
                         style: "currency",
                         currency: "USD",
-                    }).format(price)}
+                    }).format(product.price)}
                 </div>
 
-                <Button className="mt-4 w-full rounded-lg bg-[#171717] py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#333333] sm:text-sm">
-                    Add to cart
-                </Button>
+                <Link
+                    href={productHref}
+                    className="mt-auto inline-flex w-full items-center justify-center rounded-lg bg-[#171717] px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#333333] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2860FF]"
+                >
+                    View details
+                </Link>
+
+                <button
+                    onClick={() => {
+                        addItem({ product, quantity: 1 });
+                    }}
+                    type="button"
+                    disabled={!product.inStock}
+                    className="mt-2 inline-flex w-full items-center justify-center rounded-lg border border-[#E6E6E8] bg-white px-4 py-3 text-sm font-semibold text-[#171717] transition-colors duration-200 hover:border-[#2860FF] hover:bg-[#F5F7FF] hover:text-[#2860FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2860FF] disabled:cursor-not-allowed disabled:border-[#E6E6E8] disabled:bg-[#F1F1F5] disabled:text-[#999999] disabled:hover:border-[#E6E6E8] disabled:hover:bg-[#F1F1F5] disabled:hover:text-[#999999]"
+                >
+                    {product.inStock ? "Add to cart" : "Out of stock"}
+                </button>
             </div>
         </article>
     );

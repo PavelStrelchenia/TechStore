@@ -20,7 +20,7 @@ const FeaturedSection = () => {
                     </div>
                     <Link
                         href="/shop"
-                        className="text-[14px] text-text-secondary flex items-center gap-2 mt-5 md:mt-0"
+                        className="mt-5 flex items-center gap-2 text-[14px] text-text-secondary md:mt-0"
                     >
                         View all products
                         <ArrowRight
@@ -31,15 +31,13 @@ const FeaturedSection = () => {
                     </Link>
                 </div>
 
-                <div>
-                    <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-                        {featuredProducts.map(({ id, ...product }) => (
-                            <li key={id}>
-                                <ProductCard {...product} />
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+                    {featuredProducts.map((product) => (
+                        <li key={product.id}>
+                            <ProductCard {...product} />
+                        </li>
+                    ))}
+                </ul>
             </Container>
         </Section>
     );

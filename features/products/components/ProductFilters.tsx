@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useState } from "react";
 
 import {
     ArrowDown,
@@ -22,6 +22,7 @@ import { filterProducts } from "../utils/filterProducts";
 import { products } from "../data/products";
 
 import ProductGrid from "./ProductGrid";
+import Dropdown from "./Dropdown";
 
 const categories = [
     { label: "All products", value: "all", icon: LayoutGrid },
@@ -39,7 +40,9 @@ const ratings = [
 
 const ProductFilters = () => {
     const [sortOption, setSortOption] = useState<ProductSortOption>("featured");
-    const [showMobileFilters, setShowMobileFilters] = useState(false);
+    const [showMobileFilters, setShowMobileFilters] = useState(true);
+    const [pageSize, setPageSize] = useState(10);
+    const [currentPage, setCurrentPage] = useState(1);
 
     const [filters, setFilters] = useState<ProductFiltersState>({
         category: "all",
@@ -57,12 +60,18 @@ const ProductFilters = () => {
     const [expandedSections, setExpandedSections] = useState({
         categories: true,
         price: true,
-        rating: true,
-        availability: true,
+        rating: false,
+        availability: false,
     });
 
-    const handleSortChange = (event: ChangeEvent<HTMLSelectElement>) => {
-        setSortOption(event.target.value as ProductSortOption);
+    const handleSortChange = (value: string) => {
+        setSortOption(value as ProductSortOption);
+        setCurrentPage(1);
+    };
+
+    const handlePageSizeChange = (value: string) => {
+        setPageSize(Number(value));
+        setCurrentPage(1);
     };
 
     const toggleSection = (section: keyof typeof expandedSections) => {
@@ -77,6 +86,7 @@ const ProductFilters = () => {
             ...prevFilters,
             category,
         }));
+        setCurrentPage(1);
     };
 
     const handlePriceInputChange = (key: "min" | "max", value: string) => {
@@ -108,6 +118,7 @@ const ProductFilters = () => {
             minPrice,
             maxPrice,
         }));
+        setCurrentPage(1);
     };
 
     const handleRatingChange = (minRating: number | null) => {
@@ -115,6 +126,7 @@ const ProductFilters = () => {
             ...prevFilters,
             minRating,
         }));
+        setCurrentPage(1);
     };
 
     const handleAvailabilityToggle = (value: "in-stock" | "out-of-stock") => {
@@ -122,6 +134,7 @@ const ProductFilters = () => {
             ...prevFilters,
             availability: prevFilters.availability === value ? "all" : value,
         }));
+        setCurrentPage(1);
     };
 
     const handleClearFilters = () => {
@@ -137,10 +150,20 @@ const ProductFilters = () => {
             min: "",
             max: "",
         });
+        setCurrentPage(1);
     };
 
     const filteredProducts = filterProducts(products, filters);
     const sortedProducts = sortProducts(filteredProducts, sortOption);
+    const pageCount = Math.max(1, Math.ceil(sortedProducts.length / pageSize));
+    const paginatedProducts = sortedProducts.slice(
+        (currentPage - 1) * pageSize,
+        currentPage * pageSize,
+    );
+    const firstVisibleProduct = sortedProducts.length === 0
+        ? 0
+        : (currentPage - 1) * pageSize + 1;
+    const lastVisibleProduct = Math.min(currentPage * pageSize, sortedProducts.length);
 
     return (
         <div className="space-y-5">
@@ -175,7 +198,7 @@ const ProductFilters = () => {
                     <button
                         type="button"
                         onClick={handleClearFilters}
-                        className="text-xs font-medium text-text-secondary transition-colors hover:text-[#2860FF]"
+                        className="text-[13px] font-medium text-text-secondary transition-colors hover:text-[#2860FF]"
                     >
                         Clear all
                     </button>
@@ -189,7 +212,7 @@ const ProductFilters = () => {
                         aria-expanded={expandedSections.categories}
                         className="mb-3 flex w-full items-center justify-between"
                     >
-                        <h3 className="text-sm font-semibold text-text-primary">
+                        <h3 className="text-base font-semibold text-text-primary">
                             Categories
                         </h3>
 
@@ -238,7 +261,7 @@ const ProductFilters = () => {
                         aria-expanded={expandedSections.price}
                         className="mb-4 flex w-full items-center justify-between"
                     >
-                        <h3 className="text-sm font-semibold text-text-primary">
+                        <h3 className="text-base font-semibold text-text-primary">
                             Price range
                         </h3>
 
@@ -254,7 +277,7 @@ const ProductFilters = () => {
                         <>
                             <div className="mb-4 grid grid-cols-2 gap-3">
                                 <label className="block">
-                                    <span className="mb-1.5 block text-xs text-text-secondary">
+                                    <span className="mb-1.5 block text-[13px] text-text-secondary">
                                         Min price
                                     </span>
 
@@ -281,7 +304,7 @@ const ProductFilters = () => {
                                 </label>
 
                                 <label className="block">
-                                    <span className="mb-1.5 block text-xs text-text-secondary">
+                                    <span className="mb-1.5 block text-[13px] text-text-secondary">
                                         Max price
                                     </span>
 
@@ -327,7 +350,7 @@ const ProductFilters = () => {
                         aria-expanded={expandedSections.rating}
                         className="mb-3 flex w-full items-center justify-between"
                     >
-                        <h3 className="text-sm font-semibold text-text-primary">
+                        <h3 className="text-base font-semibold text-text-primary">
                             Customer rating
                         </h3>
 
@@ -372,7 +395,7 @@ const ProductFilters = () => {
                             <button
                                 type="button"
                                 onClick={() => handleRatingChange(null)}
-                                className="text-xs text-text-secondary transition-colors hover:text-[#2860FF]"
+                                className="text-[13px] text-text-secondary transition-colors hover:text-[#2860FF]"
                             >
                                 Clear rating
                             </button>
@@ -388,7 +411,7 @@ const ProductFilters = () => {
                         aria-expanded={expandedSections.availability}
                         className="mb-3 flex w-full items-center justify-between"
                     >
-                        <h3 className="text-sm font-semibold text-text-primary">
+                        <h3 className="text-base font-semibold text-text-primary">
                             Availability
                         </h3>
 
@@ -450,34 +473,89 @@ const ProductFilters = () => {
             </aside>
 
             <div className="min-w-0">
-                <div className="mb-5 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
-                    <p className="text-sm text-text-secondary">
+                <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-[15px] text-text-secondary">
                         Showing{" "}
                         <span className="font-semibold text-text-primary">
-                            {sortedProducts.length}
+                            {firstVisibleProduct}–{lastVisibleProduct}
                         </span>{" "}
-                        of {products.length} products
+                        of {sortedProducts.length} products
                     </p>
 
-                    <label className="flex min-w-0 items-center justify-between gap-2 text-sm text-text-secondary sm:justify-start">
-                        <span>Sort by:</span>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex items-center gap-2 text-[15px] text-text-secondary">
+                            <span>Show:</span>
+                            <Dropdown
+                                value={String(pageSize)}
+                                onChange={handlePageSizeChange}
+                                ariaLabel="Products per page"
+                                className="w-[132px]"
+                                options={[
+                                    { label: "10 products", value: "10" },
+                                    { label: "20 products", value: "20" },
+                                    { label: "30 products", value: "30" },
+                                ]}
+                            />
+                        </div>
 
-                        <select
-                            name="sort"
-                            value={sortOption}
-                            onChange={handleSortChange}
-                            className="min-w-0 max-w-full rounded-lg border border-border-primary bg-white px-3 py-2 text-sm text-text-primary outline-none transition-colors focus:border-[#3858F6]"
-                        >
-                            <option value="featured">Featured</option>
-                            <option value="price-low-high">Price: Low to High</option>
-                            <option value="price-high-low">Price: High to Low</option>
-                            <option value="top-rated">Top Rated</option>
-                            <option value="newest">New Arrivals</option>
-                        </select>
-                    </label>
+                        <div className="flex min-w-0 items-center gap-2 text-[15px] text-text-secondary">
+                            <span>Sort by:</span>
+                            <Dropdown
+                                value={sortOption}
+                                onChange={handleSortChange}
+                                ariaLabel="Sort products"
+                                className="w-[190px]"
+                                options={[
+                                    { label: "Featured", value: "featured" },
+                                    { label: "Price: Low to High", value: "price-low-high" },
+                                    { label: "Price: High to Low", value: "price-high-low" },
+                                    { label: "Top Rated", value: "top-rated" },
+                                    { label: "New Arrivals", value: "newest" },
+                                ]}
+                            />
+                        </div>
+                    </div>
                 </div>
 
-                <ProductGrid products={sortedProducts} />
+                <ProductGrid products={paginatedProducts} />
+
+                {pageCount > 1 && (
+                    <nav
+                        aria-label="Product pages"
+                        className="mt-8 flex flex-wrap items-center justify-center gap-2"
+                    >
+                        <button
+                            type="button"
+                            onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                            disabled={currentPage === 1}
+                            className="rounded-lg border border-border-primary bg-white px-3 py-2 text-sm font-medium text-text-primary transition-colors hover:border-[#2860FF] disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                            Previous
+                        </button>
+
+                        {Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
+                            <button
+                                key={page}
+                                type="button"
+                                onClick={() => setCurrentPage(page)}
+                                aria-label={`Go to page ${page}`}
+                                aria-current={currentPage === page ? "page" : undefined}
+                                className={`flex size-10 items-center justify-center rounded-lg border text-sm font-semibold transition-colors ${currentPage === page ? "border-[#171717] bg-[#171717] text-white" : "border-border-primary bg-white text-text-primary hover:border-[#2860FF]"}`}
+                            >
+                                {page}
+                            </button>
+                        ))}
+
+                        <button
+                            type="button"
+                            onClick={() => setCurrentPage((page) => Math.min(pageCount, page + 1))}
+                            disabled={currentPage === pageCount}
+                            className="rounded-lg border border-border-primary bg-white px-3 py-2 text-sm font-medium text-text-primary transition-colors hover:border-[#2860FF] disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                            Next
+                        </button>
+                    </nav>
+                )}
             </div>
             </div>
         </div>
