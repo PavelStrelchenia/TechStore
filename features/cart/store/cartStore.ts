@@ -7,6 +7,7 @@ export type CartStore = Cart & {
     addItem: (item: CartItem) => void;
     removeItem: (id: string) => void;
     updateQuantity: (id: string, quantity: number) => void;
+    clearCart: () => void;
 };
 
 export const useCartStore = create<CartStore>()(
@@ -57,6 +58,10 @@ export const useCartStore = create<CartStore>()(
                         item.product.id === id ? { ...item, quantity } : item,
                     ),
                 }));
+            },
+
+            clearCart: () => {
+                set({ items: [] });
             },
         }),
         {

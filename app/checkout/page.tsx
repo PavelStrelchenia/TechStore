@@ -1,11 +1,18 @@
+"use client";
+
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header/Header";
 import Container from "@/components/ui/Container";
 
 import CheckoutForm from "@/features/checkout/components/CheckoutForm";
 import CheckoutSummary from "@/features/checkout/components/CheckoutSummary";
+import { useState } from "react";
 
 const CheckoutPage = () => {
+    const [deliveryMethod, setDeliveryMethod] = useState<
+        "standard" | "express"
+    >("standard");
+
     return (
         <>
             <Header />
@@ -16,8 +23,11 @@ const CheckoutPage = () => {
                     </h1>
 
                     <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_360px]">
-                        <CheckoutForm />
-                        <CheckoutSummary />
+                        <CheckoutForm
+                            deliveryMethod={deliveryMethod}
+                            onDeliveryMethodChange={setDeliveryMethod}
+                        />
+                        <CheckoutSummary deliveryMethod={deliveryMethod} />
                     </div>
                 </Container>
             </main>

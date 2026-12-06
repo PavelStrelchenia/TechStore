@@ -1,17 +1,30 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import checkoutSchema, {
     type CheckoutFormData,
 } from "../schemas/checkoutSchema";
+import { useEffect } from "react";
+import { useCartStore } from "@/features/cart/store/cartStore";
+import { useOrderStore } from "@/features/orders/store/orderStore";
+import { useRouter } from "next/navigation";
 
-const CheckoutForm = () => {
+type CheckoutFormProps = {
+    deliveryMethod: "standard" | "express";
+    onDeliveryMethodChange: (value: "standard" | "express") => void;
+};
+
+const CheckoutForm = ({
+    deliveryMethod,
+    onDeliveryMethodChange,
+}: CheckoutFormProps) => {
     const {
         register,
         handleSubmit,
-        formState: { errors },
+        control,
+        formState: { errors, isSubmitting },
     } = useForm<CheckoutFormData>({
         resolver: zodResolver(checkoutSchema),
         defaultValues: {
@@ -30,12 +43,76 @@ const CheckoutForm = () => {
         },
     });
 
+    const items = useCartStore((state) => state.items);
+    const addOrder = useOrderStore((state) => state.addOrder);
+    const clearCart = useCartStore((state) => state.clearCart);
+
+    const selectedDeliveryMethod = useWatch({
+        control,
+        name: "deliveryMethod",
+    });
+
+    const router = useRouter();
+
+    useEffect(() => {
+        onDeliveryMethodChange(selectedDeliveryMethod);
+    }, [selectedDeliveryMethod, onDeliveryMethodChange]);
+
     return (
         <form
             noValidate
             className="space-y-6"
             onSubmit={handleSubmit((data) => {
-                console.log(data);
+                if (items.length === 0) return;
+
+                const orderId = crypto.randomUUID();
+                const createdAt = new Date().toISOString();
+
+                const customer = {
+                    email: data.email,
+                    phone: data.phone,
+                    firstName: data.firstName,
+                    lastName: data.lastName,
+                };
+
+                const shippingAddress = {
+                    address: data.address,
+                    city: data.city,
+                    apartment: data.apartment,
+                    state: data.state,
+                    postalCode: data.postalCode,
+                    country: data.country,
+                };
+
+                const orderItems = items.map((item) => ({
+                    productId: item.product.id,
+                    quantity: item.quantity,
+                }));
+
+                const subtotal = items.reduce(
+                    (total, item) => total + item.product.price * item.quantity,
+                    0,
+                );
+
+                const shipping = data.deliveryMethod === "express" ? 19.99 : 0;
+
+                const totalPrice = subtotal + shipping;
+
+                const order = {
+                    id: orderId,
+                    createdAt,
+                    customer,
+                    shippingAddress,
+                    deliveryMethod: data.deliveryMethod,
+                    paymentMethod: data.paymentMethod,
+                    items: orderItems,
+                    totalPrice,
+                };
+
+                addOrder(order);
+                clearCart();
+
+                router.push(`/order-confirmation/${orderId}`);
             })}
         >
             <section className="rounded-lg border border-[#e6e6e8] bg-white p-5 md:p-7">
@@ -371,9 +448,10 @@ const CheckoutForm = () => {
             <div className="pt-2">
                 <button
                     type="submit"
+                    disabled={isSubmitting}
                     className="w-full rounded-md bg-[#2860FF] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#1e4ed8] sm:w-auto"
                 >
-                    Place Order
+                    {isSubmitting ? "Processing..." : "Place Order"}
                 </button>
 
                 <p className="mt-3 text-xs leading-relaxed text-[#777]">

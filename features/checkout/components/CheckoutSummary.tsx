@@ -3,7 +3,11 @@
 import { useCartStore } from "@/features/cart/store/cartStore";
 import Image from "next/image";
 
-const CheckoutSummary = () => {
+type CheckoutSummaryProps = {
+    deliveryMethod: "standard" | "express";
+};
+
+const CheckoutSummary = ({ deliveryMethod }: CheckoutSummaryProps) => {
     const items = useCartStore((state) => state.items);
 
     const subtotal = items.reduce(
@@ -11,7 +15,7 @@ const CheckoutSummary = () => {
         0,
     );
 
-    const shipping = 0;
+    const shipping = deliveryMethod === "express" ? 19.99 : 0;
     const total = subtotal + shipping;
 
     const formatPrice = (price: number) =>
