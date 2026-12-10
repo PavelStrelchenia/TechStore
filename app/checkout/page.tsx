@@ -24,7 +24,6 @@ const CheckoutPage = () => {
 
                     <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_360px]">
                         <CheckoutForm
-                            deliveryMethod={deliveryMethod}
                             onDeliveryMethodChange={setDeliveryMethod}
                         />
                         <CheckoutSummary deliveryMethod={deliveryMethod} />

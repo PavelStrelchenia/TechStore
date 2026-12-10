@@ -5,6 +5,8 @@ import { persist } from "zustand/middleware";
 type OrderStore = {
     orders: Order[];
     addOrder: (order: Order) => void;
+    hasHydrated: boolean;
+    setHasHydrated: (state: boolean) => void;
 };
 
 export const useOrderStore = create<OrderStore>()(
@@ -17,9 +19,20 @@ export const useOrderStore = create<OrderStore>()(
                     orders: [...state.orders, order],
                 }));
             },
+
+            hasHydrated: false,
+
+            setHasHydrated: (state) => {
+                set({
+                    hasHydrated: state,
+                });
+            },
         }),
         {
             name: "techstore-orders",
+            onRehydrateStorage: () => (state) => {
+                state?.setHasHydrated(true);
+            },
         },
     ),
 );

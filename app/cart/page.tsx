@@ -175,14 +175,15 @@ const CartPage = () => {
                                                     {/* Remove button */}
                                                     <button
                                                         type="button"
+                                                        aria-label={`Remove ${item.product.title} from cart`}
                                                         onClick={() =>
                                                             removeItem(
                                                                 item.product.id,
                                                             )
                                                         }
-                                                        className="inline-flex items-center gap-1.5 text-sm text-[#77777a] transition-colors hover:text-red-600"
+                                                        className="inline-flex min-h-9 items-center gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-600 transition-colors hover:border-red-300 hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
                                                     >
-                                                        <Trash2 size={15} />
+                                                        <Trash2 size={16} />
                                                         Remove
                                                     </button>
                                                 </div>
@@ -258,18 +259,13 @@ const CartPage = () => {
                                     </div>
                                 </div>
 
-                                <button
-                                    type="button"
-                                    disabled
-                                    className="mt-7 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-md bg-[#2860FF] px-5 py-3.5 text-sm font-semibold text-white opacity-60"
+                                <Link
+                                    href="/checkout"
+                                    className="mt-7 flex w-full items-center justify-center gap-2 rounded-md bg-[#2860FF] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#1e4ed8]"
                                 >
                                     Proceed to checkout
                                     <ArrowRight size={17} />
-                                </button>
-
-                                <p className="mt-3 text-center text-xs text-[#77777a]">
-                                    Checkout will be available soon.
-                                </p>
+                                </Link>
 
                                 <div className="mt-6 border-t border-[#e6e6e8] pt-5">
                                     <div className="flex items-center justify-center gap-2 text-xs text-[#77777a]">

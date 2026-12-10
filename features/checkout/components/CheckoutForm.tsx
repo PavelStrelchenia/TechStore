@@ -12,18 +12,17 @@ import { useOrderStore } from "@/features/orders/store/orderStore";
 import { useRouter } from "next/navigation";
 
 type CheckoutFormProps = {
-    deliveryMethod: "standard" | "express";
     onDeliveryMethodChange: (value: "standard" | "express") => void;
 };
 
 const CheckoutForm = ({
-    deliveryMethod,
     onDeliveryMethodChange,
 }: CheckoutFormProps) => {
     const {
         register,
         handleSubmit,
         control,
+        setValue,
         formState: { errors, isSubmitting },
     } = useForm<CheckoutFormData>({
         resolver: zodResolver(checkoutSchema),
@@ -45,6 +44,7 @@ const CheckoutForm = ({
 
     const items = useCartStore((state) => state.items);
     const addOrder = useOrderStore((state) => state.addOrder);
+    const orders = useOrderStore((state) => state.orders);
     const clearCart = useCartStore((state) => state.clearCart);
 
     const selectedDeliveryMethod = useWatch({
@@ -65,7 +65,19 @@ const CheckoutForm = ({
             onSubmit={handleSubmit((data) => {
                 if (items.length === 0) return;
 
-                const orderId = crypto.randomUUID();
+                const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+                let orderId = "";
+
+                do {
+                    const randomValues = crypto.getRandomValues(
+                        new Uint8Array(7),
+                    );
+                    orderId = Array.from(
+                        randomValues,
+                        (value) => alphabet[value % alphabet.length],
+                    ).join("");
+                } while (orders.some((order) => order.id === orderId));
+
                 const createdAt = new Date().toISOString();
 
                 const customer = {
@@ -314,6 +326,8 @@ const CheckoutForm = ({
                             id="postalCode"
                             {...register("postalCode")}
                             type="text"
+                            autoComplete="postal-code"
+                            maxLength={12}
                             placeholder="Postal code"
                             className="w-full rounded-md border border-[#e6e6e8] bg-white px-4 py-3 text-sm text-[#080808] outline-none transition placeholder:text-[#999] focus:border-[#2860FF]"
                         />
@@ -334,7 +348,17 @@ const CheckoutForm = ({
                         <input
                             id="phone"
                             {...register("phone")}
+                            onChange={(event) => {
+                                const sanitizedValue = event.target.value
+                                    .replace(/[^0-9+()\s-]/g, "")
+                                    .replace(/(?!^)\+/g, "");
+                                setValue("phone", sanitizedValue, {
+                                    shouldValidate: true,
+                                });
+                            }}
                             type="tel"
+                            inputMode="tel"
+                            autoComplete="tel"
                             placeholder="+33 6 00 00 00 00"
                             className="w-full rounded-md border border-[#e6e6e8] bg-white px-4 py-3 text-sm text-[#080808] outline-none transition placeholder:text-[#999] focus:border-[#2860FF]"
                         />
@@ -370,7 +394,9 @@ const CheckoutForm = ({
                                 </p>
                             </div>
                         </div>
-                        <span className="text-sm font-semibold text-[#080808]">
+                        <span
+                            className={`text-sm font-semibold ${selectedDeliveryMethod === "standard" ? "text-green-600" : "text-[#080808]"}`}
+                        >
                             Free
                         </span>
                     </label>
