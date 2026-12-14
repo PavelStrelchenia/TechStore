@@ -1,26 +1,43 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+
+import type { Category } from "../data/categories";
 
 type CategoryCardProps = {
-    title: string;
-    imageSrc: string;
+    category: Category;
 };
 
-const CategoryCard = ({ title, imageSrc }: CategoryCardProps) => {
+const CategoryCard = ({ category }: CategoryCardProps) => {
     return (
-        <div className="w-full max-w-[150px] md:max-w-none lg:max-w-[150px] bg-[#F0F0F2] p-3 m-auto rounded-[9px]">
-            <Image
-                src={imageSrc}
-                alt=""
-                width={115}
-                height={90}
-                className="m-auto"
-            />
-            <div className="flex justify-between items-center mt-3">
-                <h3 className="text-sm font-bold">{title}</h3>
-                <ArrowRight aria-hidden="true" size={16} />
-            </div>
-        </div>
+        <Link
+            href={`/categories/${category.slug}`}
+            className="group block h-full"
+        >
+            <article className="flex h-full w-full flex-col rounded-xl border border-[#EAEAEA] bg-white p-3 transition-shadow duration-200 hover:shadow-md sm:p-4">
+                <div className="flex aspect-[4/3] w-full items-center justify-center">
+                    <Image
+                        src={category.imageSrc}
+                        alt={category.title}
+                        width={200}
+                        height={150}
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                </div>
+
+                <div className="mt-3 flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-semibold text-[#171717] transition-colors group-hover:text-[#2860FF] sm:text-base">
+                        {category.title}
+                    </h3>
+
+                    <ArrowRight
+                        aria-hidden="true"
+                        size={17}
+                        className="shrink-0 text-[#171717] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#2860FF]"
+                    />
+                </div>
+            </article>
+        </Link>
     );
 };
 

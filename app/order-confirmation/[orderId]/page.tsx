@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import OrderDetails from "@/features/orders/components/OrderDetails";
+import Header from "@/components/layout/Header/Header";
+import Footer from "@/components/layout/Footer";
 
 type PageProps = {
     params: Promise<{
@@ -59,9 +61,19 @@ const ConfirmationContent = async ({ params }: PageProps) => {
 
 const ConfirmationPage = ({ params }: PageProps) => {
     return (
-        <Suspense fallback={<div>Loading order...</div>}>
-            <ConfirmationContent params={params} />
-        </Suspense>
+        <>
+            <Header />
+            <Suspense
+                fallback={
+                    <main className="min-h-[60vh] px-6 py-20 text-center text-sm text-[#777]">
+                        Loading order...
+                    </main>
+                }
+            >
+                <ConfirmationContent params={params} />
+            </Suspense>
+            <Footer />
+        </>
     );
 };
 

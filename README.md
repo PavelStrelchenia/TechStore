@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TechStore
 
-## Getting Started
+A responsive electronics storefront concept built as a frontend portfolio project. The experience includes product discovery, category browsing, favorites, a persistent cart, checkout validation and a local order confirmation flow.
 
-First, run the development server:
+## Tech stack
+
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Zustand with localStorage persistence
+- React Hook Form and Zod
+- Lucide icons
+
+## Features
+
+- Responsive home page and mobile navigation
+- Product catalog with sorting, filtering and pagination
+- Product detail pages with specifications and image gallery
+- Six storefront categories with dedicated product listings
+- Product search by name, brand, category or description
+- Favorites saved in the browser
+- Persistent shopping cart with quantity controls
+- Validated checkout form with standard and express delivery options
+- Local order confirmation and order history in the demo profile
+- Informational pages for company and customer support
+
+## Getting started
+
+Requirements: Node.js 20 or newer and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Demo limitations
 
-To learn more about Next.js, take a look at the following resources:
+TechStore is a portfolio demonstration, not a live retailer. Cart, favorites and orders are stored in the browser's localStorage. Checkout creates a local demo order only: no payment is captured, no customer account is created, and no physical product is shipped. A production launch would require authentication, a secure backend/database, payment processing and fulfilment integrations.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The project is configured for deployment on Vercel. Connect the GitHub repository and deploy using the default Next.js build settings.
 
-## Deploy on Vercel
+## Temporary imagery
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Product, category and banner imagery currently uses remote Unsplash image URLs as temporary visual assets. Replace these URLs with final licensed product photography before any commercial use.

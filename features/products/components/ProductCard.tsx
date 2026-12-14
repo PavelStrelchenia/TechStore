@@ -5,14 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 
 import type { Product } from "../types/product";
-
 import { useCartStore } from "@/features/cart/store/cartStore";
+import { useFavoritesStore } from "@/features/favorites/store/favoritesStore";
 
 type ProductCardProps = Product;
 
 const ProductCard = (product: ProductCardProps) => {
     const addItem = useCartStore((state) => state.addItem);
-
+    const productIds = useFavoritesStore((state) => state.productIds);
+    const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
+    const isFavorite = productIds.includes(product.id);
     const productHref = `/products/${product.id}`;
 
     return (
@@ -32,22 +34,24 @@ const ProductCard = (product: ProductCardProps) => {
                     <Image
                         src={product.imageSrc}
                         alt={product.title}
-                        width={160}
-                        height={100}
-                        className="h-auto max-h-[125px] w-full max-w-[190px] object-contain sm:max-h-[140px]"
+                        width={400}
+                        height={300}
+                        className="h-full max-h-[150px] w-full max-w-[220px] object-contain sm:max-h-[165px]"
                     />
                 </Link>
 
                 <button
                     type="button"
-                    aria-label="Add to favorites"
-                    className="absolute right-0 top-0 flex size-8 items-center justify-center rounded-full transition-colors hover:bg-[#F0F0F2]"
+                    aria-label={isFavorite ? `Remove ${product.title} from favorites` : `Add ${product.title} to favorites`}
+                    aria-pressed={isFavorite}
+                    onClick={() => toggleFavorite(product.id)}
+                    className="absolute right-0 top-0 flex size-9 items-center justify-center rounded-full bg-white/90 text-[#333] shadow-sm transition-colors hover:bg-[#F0F0F2] hover:text-[#2860FF]"
                 >
                     <Heart
                         size={19}
                         strokeWidth={1.7}
-                        fill={product.like ? "red" : "none"}
-                        stroke={product.like ? "red" : "currentColor"}
+                        fill={isFavorite ? "#2860FF" : "none"}
+                        stroke={isFavorite ? "#2860FF" : "currentColor"}
                     />
                 </button>
             </div>
@@ -61,19 +65,12 @@ const ProductCard = (product: ProductCardProps) => {
                 </Link>
 
                 <div className="mt-3 flex items-center gap-1.5 text-sm text-text-secondary">
-                    <Star
-                        size={15}
-                        fill="#F5B544"
-                        stroke="#F5B544"
-                        aria-hidden="true"
-                    />
-                    <span className="font-medium text-[#171717]">
-                        {product.rating}
-                    </span>
+                    <Star size={15} fill="#F5B544" stroke="#F5B544" aria-hidden="true" />
+                    <span className="font-medium text-[#171717]">{product.rating}</span>
                     <span>({product.reviewCount})</span>
                 </div>
 
-                <div className="mt-4 mb-4 text-lg font-bold text-[#171717]">
+                <div className="mb-4 mt-4 text-lg font-bold text-[#171717]">
                     {new Intl.NumberFormat("en-US", {
                         style: "currency",
                         currency: "USD",
@@ -88,12 +85,10 @@ const ProductCard = (product: ProductCardProps) => {
                 </Link>
 
                 <button
-                    onClick={() => {
-                        addItem({ product, quantity: 1 });
-                    }}
+                    onClick={() => addItem({ product, quantity: 1 })}
                     type="button"
                     disabled={!product.inStock}
-                    className="mt-2 inline-flex w-full items-center justify-center rounded-lg border border-[#E6E6E8] bg-white px-4 py-3 text-sm font-semibold text-[#171717] transition-colors duration-200 hover:border-[#2860FF] hover:bg-[#F5F7FF] hover:text-[#2860FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2860FF] disabled:cursor-not-allowed disabled:border-[#E6E6E8] disabled:bg-[#F1F1F5] disabled:text-[#999999] disabled:hover:border-[#E6E6E8] disabled:hover:bg-[#F1F1F5] disabled:hover:text-[#999999]"
+                    className="mt-2 inline-flex w-full items-center justify-center rounded-lg border border-[#E6E6E8] bg-white px-4 py-3 text-sm font-semibold text-[#171717] transition-colors duration-200 hover:border-[#2860FF] hover:bg-[#F5F7FF] hover:text-[#2860FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2860FF] disabled:cursor-not-allowed disabled:border-[#E6E6E8] disabled:bg-[#F1F1F5] disabled:text-[#999999]"
                 >
                     {product.inStock ? "Add to cart" : "Out of stock"}
                 </button>

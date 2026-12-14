@@ -1,20 +1,55 @@
 import type { Product } from "../types/product";
 
-const PLACEHOLDER_IMAGE = "/images/products/160x100.svg";
+const PRODUCT_IMAGES = {
+    laptop: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+    headphones: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85",
+    earbuds: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
+    speaker: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85",
+    keyboard: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85",
+    mouse: "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=85",
+    monitor: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=85",
+    phone: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85",
+    watch: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
+    gaming: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=900&q=85",
+    camera: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85",
+    tech: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85",
+};
 
 type ProductInput = Omit<Product, "imageSrc" | "images" | "like">;
 
+function getProductImage(product: ProductInput) {
+    const title = product.title.toLowerCase();
+    const description = product.description.toLowerCase();
+
+    if (/monitor/.test(title + " " + description)) return PRODUCT_IMAGES.monitor;
+    if (product.category === "computers") return PRODUCT_IMAGES.laptop;
+    if (product.category === "audio") {
+        if (/speaker/.test(title)) return PRODUCT_IMAGES.speaker;
+        if (/buds|earbuds|airpods/.test(title)) return PRODUCT_IMAGES.earbuds;
+        return PRODUCT_IMAGES.headphones;
+    }
+    if (product.category === "gaming") return PRODUCT_IMAGES.gaming;
+    if (/keyboard/.test(title)) return PRODUCT_IMAGES.keyboard;
+    if (/mouse/.test(title)) return PRODUCT_IMAGES.mouse;
+    if (/phone|pixel|iphone|galaxy s/.test(title)) return PRODUCT_IMAGES.phone;
+    if (/watch/.test(title)) return PRODUCT_IMAGES.watch;
+    if (/camera|webcam/.test(title)) return PRODUCT_IMAGES.camera;
+    return PRODUCT_IMAGES.tech;
+}
+
 function createProduct(product: ProductInput): Product {
+    const image = getProductImage(product);
+
     return {
         ...product,
-        imageSrc: PLACEHOLDER_IMAGE,
-        images: [PLACEHOLDER_IMAGE],
+        imageSrc: image,
+        images: [image],
         like: false,
     };
 }
 
 export const products: Product[] = [
-    // COMPUTERS — 12 products
+    // COMPUTERS вЂ” 12 products
 
     createProduct({
         id: "apple-macbook-air-m4",
@@ -156,7 +191,7 @@ export const products: Product[] = [
         newStatus: false,
         inStock: true,
         specifications: [
-            { name: "Resolution", value: "2560 × 1440" },
+            { name: "Resolution", value: "2560 Г— 1440" },
             { name: "Refresh Rate", value: "240 Hz" },
             { name: "Panel", value: "IPS" },
             { name: "Size", value: "27 inches" },
@@ -177,7 +212,7 @@ export const products: Product[] = [
         newStatus: false,
         inStock: true,
         specifications: [
-            { name: "Resolution", value: "2560 × 1440" },
+            { name: "Resolution", value: "2560 Г— 1440" },
             { name: "Refresh Rate", value: "240 Hz" },
             { name: "Panel", value: "VA Curved" },
             { name: "Size", value: "32 inches" },
@@ -261,14 +296,14 @@ export const products: Product[] = [
         newStatus: false,
         inStock: false,
         specifications: [
-            { name: "Resolution", value: "3840 × 2160" },
+            { name: "Resolution", value: "3840 Г— 2160" },
             { name: "Refresh Rate", value: "60 Hz" },
             { name: "Panel", value: "IPS" },
             { name: "Size", value: "27 inches" },
         ],
     }),
 
-    // AUDIO — 12 products
+    // AUDIO вЂ” 12 products
 
     createProduct({
         id: "sony-wh-1000xm5",
@@ -522,7 +557,7 @@ export const products: Product[] = [
         ],
     }),
 
-    // ACCESSORIES — 14 products
+    // ACCESSORIES вЂ” 14 products
 
     createProduct({
         id: "logitech-mx-master-3s",
@@ -603,7 +638,7 @@ export const products: Product[] = [
         specifications: [
             { name: "Capacity", value: "24000 mAh" },
             { name: "Output", value: "140 W" },
-            { name: "Ports", value: "2 × USB-C, 1 × USB-A" },
+            { name: "Ports", value: "2 Г— USB-C, 1 Г— USB-A" },
             { name: "Display", value: "Digital Display" },
         ],
     }),
@@ -812,13 +847,13 @@ export const products: Product[] = [
         inStock: false,
         specifications: [
             { name: "Maximum Output", value: "100 W" },
-            { name: "Ports", value: "2 × USB-C, 1 × USB-A" },
+            { name: "Ports", value: "2 Г— USB-C, 1 Г— USB-A" },
             { name: "Technology", value: "GaN" },
             { name: "Fast Charging", value: "Power Delivery" },
         ],
     }),
 
-    // GAMING — 12 products
+    // GAMING вЂ” 12 products
 
     createProduct({
         id: "sony-playstation-5-slim",
@@ -879,7 +914,7 @@ export const products: Product[] = [
             { name: "Display", value: "7-inch OLED" },
             { name: "Storage", value: "64 GB" },
             { name: "Play Modes", value: "TV, Tabletop, Handheld" },
-            { name: "Battery Life", value: "4.5–9 hours" },
+            { name: "Battery Life", value: "4.5вЂ“9 hours" },
         ],
     }),
 
@@ -984,7 +1019,7 @@ export const products: Product[] = [
             { name: "Form Factor", value: "Mid Tower" },
             { name: "Motherboard Support", value: "ATX, Micro-ATX, Mini-ITX" },
             { name: "Side Panel", value: "Tempered Glass" },
-            { name: "Fans", value: "3 × 120 mm RGB" },
+            { name: "Fans", value: "3 Г— 120 mm RGB" },
         ],
     }),
 

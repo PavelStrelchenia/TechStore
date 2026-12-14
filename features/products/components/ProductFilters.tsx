@@ -40,7 +40,7 @@ const ratings = [
 
 const ProductFilters = () => {
     const [sortOption, setSortOption] = useState<ProductSortOption>("featured");
-    const [showMobileFilters, setShowMobileFilters] = useState(true);
+    const [showMobileFilters, setShowMobileFilters] = useState(false);
     const [pageSize, setPageSize] = useState(10);
     const [currentPage, setCurrentPage] = useState(1);
 

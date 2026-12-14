@@ -3,10 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, Check, Minus, Plus, ShoppingBag, Star } from "lucide-react";
+import { ArrowLeft, Check, Heart, Minus, Plus, ShoppingBag, Star } from "lucide-react";
 import { useCartStore } from "@/features/cart/store/cartStore";
 import Button from "@/components/ui/Button";
 import type { Product } from "../types/product";
+import { useFavoritesStore } from "@/features/favorites/store/favoritesStore";
 
 type ProductDetailsProps = {
     product: Product;
@@ -21,6 +22,8 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
     const [addedToCart, setAddedToCart] = useState(false);
 
     const addItem = useCartStore((state) => state.addItem);
+    const isFavorite = useFavoritesStore((state) => state.productIds.includes(product.id));
+    const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
 
     const handleAddToCart = () => {
         addItem({ product, quantity });
@@ -189,6 +192,16 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
                                           ? "Add to cart"
                                           : "Out of stock"}
                                 </Button>
+
+                                <button
+                                    type="button"
+                                    onClick={() => toggleFavorite(product.id)}
+                                    aria-pressed={isFavorite}
+                                    className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border px-5 text-sm font-semibold transition-colors ${isFavorite ? "border-[#2860FF] bg-[#F5F7FF] text-[#2860FF]" : "border-border-primary bg-white text-text-primary hover:border-[#2860FF] hover:text-[#2860FF]"}`}
+                                >
+                                    <Heart size={17} fill={isFavorite ? "currentColor" : "none"} />
+                                    {isFavorite ? "Saved" : "Save"}
+                                </button>
                             </div>
 
                             {addedToCart && (

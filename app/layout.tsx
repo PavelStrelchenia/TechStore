@@ -8,8 +8,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-    title: "Tech store",
-    description: "Tech store",
+    title: "TechStore | Premium Technology",
+    description: "Discover computers, audio, gaming and everyday technology at TechStore.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

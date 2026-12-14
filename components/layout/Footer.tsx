@@ -68,7 +68,7 @@ const Footer = () => {
                                     className="transition-opacity hover:opacity-60"
                                 >
                                     <Image
-                                        src="/images/icons/Linkedin.svg"
+                                        src="/images/icons/LinkedIn.svg"
                                         alt=""
                                         width={24}
                                         height={24}
@@ -197,7 +197,7 @@ const Footer = () => {
                     </div>
 
                     <div className="flex flex-col gap-3 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
-                        <p>© 2026 TechStore. All rights reserved.</p>
+                        <p>В© 2026 TechStore. All rights reserved.</p>
                         <p>Designed for everyday technology.</p>
                     </div>
                 </Container>
