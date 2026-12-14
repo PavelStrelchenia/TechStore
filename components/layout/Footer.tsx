@@ -22,56 +22,60 @@ const Footer = () => {
                                 </p>
                             </div>
 
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-2.5">
                                 <Link
                                     href="https://www.youtube.com/"
                                     aria-label="YouTube"
-                                    className="transition-opacity hover:opacity-60"
+                                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                                 >
                                     <Image
                                         src="/images/icons/youtube.svg"
                                         alt=""
-                                        width={24}
-                                        height={24}
+                                        width={20}
+                                        height={20}
+                                        className="size-5 object-contain"
                                     />
                                 </Link>
 
                                 <Link
                                     href="https://x.com/"
                                     aria-label="X"
-                                    className="transition-opacity hover:opacity-60"
+                                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                                 >
                                     <Image
                                         src="/images/icons/X.svg"
                                         alt=""
-                                        width={24}
-                                        height={24}
+                                        width={20}
+                                        height={20}
+                                        className="size-5 object-contain"
                                     />
                                 </Link>
 
                                 <Link
                                     href="https://www.instagram.com/"
                                     aria-label="Instagram"
-                                    className="transition-opacity hover:opacity-60"
+                                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                                 >
                                     <Image
                                         src="/images/icons/instagram.svg"
                                         alt=""
-                                        width={24}
-                                        height={24}
+                                        width={20}
+                                        height={20}
+                                        className="size-5 object-contain"
                                     />
                                 </Link>
 
                                 <Link
-                                    href="https://ru.linkedin.com/"
+                                    href="https://www.linkedin.com/"
                                     aria-label="LinkedIn"
-                                    className="transition-opacity hover:opacity-60"
+                                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                                 >
                                     <Image
                                         src="/images/icons/LinkedIn.svg"
                                         alt=""
-                                        width={24}
-                                        height={24}
+                                        width={20}
+                                        height={20}
+                                        className="size-5 object-contain"
                                     />
                                 </Link>
                             </div>

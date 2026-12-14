@@ -8,10 +8,15 @@ const variants = {
     outline: "border border-gray-300 text-gray-900 hover:bg-gray-100",
 };
 
-const Button = ({ children, variant = "primary", ...props }: ButtonProps) => {
+const Button = ({
+    children,
+    variant = "primary",
+    className = "",
+    ...props
+}: ButtonProps) => {
     return (
         <button
-            className={`inline-flex items-center justify-center rounded-md  px-5 py-3 font-medium transition-colors ${variants[variant]}`}
+            className={`inline-flex items-center justify-center rounded-md px-5 py-3 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${variants[variant]} ${className}`}
             {...props}
         >
             {children}

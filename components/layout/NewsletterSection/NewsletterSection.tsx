@@ -28,9 +28,9 @@ const NewsletterSection = () => {
                         />
 
                         <Button
-                            variant="primary"
+                            variant="secondary"
                             type="submit"
-                            className="shrink-0 rounded-lg px-6 py-3 text-sm font-semibold"
+                            className="shrink-0 rounded-lg px-6 py-3 text-sm font-semibold shadow-sm hover:shadow-md"
                         >
                             Subscribe
                         </Button>

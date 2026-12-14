@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, Star } from "lucide-react";
+import { Heart, Minus, Plus, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -11,9 +11,14 @@ import { useFavoritesStore } from "@/features/favorites/store/favoritesStore";
 type ProductCardProps = Product;
 
 const ProductCard = (product: ProductCardProps) => {
+    const cartItems = useCartStore((state) => state.items);
     const addItem = useCartStore((state) => state.addItem);
+    const updateQuantity = useCartStore((state) => state.updateQuantity);
     const productIds = useFavoritesStore((state) => state.productIds);
     const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
+
+    const cartItem = cartItems.find((item) => item.product.id === product.id);
+    const quantityInCart = cartItem?.quantity ?? 0;
     const isFavorite = productIds.includes(product.id);
     const productHref = `/products/${product.id}`;
 
@@ -84,14 +89,43 @@ const ProductCard = (product: ProductCardProps) => {
                     View details
                 </Link>
 
-                <button
-                    onClick={() => addItem({ product, quantity: 1 })}
-                    type="button"
-                    disabled={!product.inStock}
-                    className="mt-2 inline-flex w-full items-center justify-center rounded-lg border border-[#E6E6E8] bg-white px-4 py-3 text-sm font-semibold text-[#171717] transition-colors duration-200 hover:border-[#2860FF] hover:bg-[#F5F7FF] hover:text-[#2860FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2860FF] disabled:cursor-not-allowed disabled:border-[#E6E6E8] disabled:bg-[#F1F1F5] disabled:text-[#999999]"
-                >
-                    {product.inStock ? "Add to cart" : "Out of stock"}
-                </button>
+                {quantityInCart > 0 ? (
+                    <div className="mt-2 flex min-h-11 w-full items-center justify-between rounded-lg border border-[#2860FF] bg-[#F5F7FF] px-2">
+                        <button
+                            type="button"
+                            onClick={() => updateQuantity(product.id, quantityInCart - 1)}
+                            aria-label={`Remove one ${product.title} from cart`}
+                            className="flex size-8 items-center justify-center rounded-md text-[#2860FF] transition-colors hover:bg-white"
+                        >
+                            <Minus size={17} />
+                        </button>
+                        <span
+                            className="text-sm font-semibold tabular-nums text-[#171717]"
+                            aria-live="polite"
+                            aria-label={`${quantityInCart} in cart`}
+                        >
+                            {quantityInCart} in cart
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => updateQuantity(product.id, Math.min(99, quantityInCart + 1))}
+                            disabled={quantityInCart >= 99}
+                            aria-label={`Add one more ${product.title} to cart`}
+                            className="flex size-8 items-center justify-center rounded-md text-[#2860FF] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                            <Plus size={17} />
+                        </button>
+                    </div>
+                ) : (
+                    <button
+                        onClick={() => addItem({ product, quantity: 1 })}
+                        type="button"
+                        disabled={!product.inStock}
+                        className="mt-2 inline-flex w-full items-center justify-center rounded-lg border border-[#E6E6E8] bg-white px-4 py-3 text-sm font-semibold text-[#171717] transition-colors duration-200 hover:border-[#2860FF] hover:bg-[#F5F7FF] hover:text-[#2860FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2860FF] disabled:cursor-not-allowed disabled:border-[#E6E6E8] disabled:bg-[#F1F1F5] disabled:text-[#999999]"
+                    >
+                        {product.inStock ? "Add to cart" : "Out of stock"}
+                    </button>
+                )}
             </div>
         </article>
     );

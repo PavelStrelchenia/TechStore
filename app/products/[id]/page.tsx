@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { connection } from "next/server";
 
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer";
@@ -28,18 +30,33 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
 }
 
-export default async function ProductPage({ params }: ProductPageProps) {
+const ProductContent = async ({ params }: ProductPageProps) => {
     const { id } = await params;
+
+    await connection();
+
     const product = products.find((item) => item.id === id);
 
     if (!product) {
         notFound();
     }
 
+    return <ProductDetails product={product} />;
+};
+
+export default function ProductPage({ params }: ProductPageProps) {
     return (
         <>
             <Header />
-            <ProductDetails product={product} />
+            <Suspense
+                fallback={
+                    <main className="min-h-[60vh] px-6 py-20 text-center text-sm text-[#777]">
+                        Loading product...
+                    </main>
+                }
+            >
+                <ProductContent params={params} />
+            </Suspense>
             <Footer />
         </>
     );
