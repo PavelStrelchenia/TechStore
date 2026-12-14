@@ -2,6 +2,9 @@
 
 A responsive electronics storefront concept built as a frontend portfolio project. The experience includes product discovery, category browsing, favorites, a persistent cart, checkout validation and a local order confirmation flow.
 
+**Live Demo:** https://techstore-six-puce.vercel.app/  
+**Repository:** https://github.com/PavelStrelchenia/TechStore
+
 ## Tech stack
 
 - Next.js App Router
@@ -50,7 +53,7 @@ TechStore is a portfolio demonstration, not a live retailer. Cart, favorites and
 
 ## Deployment
 
-The project is configured for deployment on Vercel. Connect the GitHub repository and deploy using the default Next.js build settings.
+The project is deployed on Vercel. Every push to the production branch triggers a new deployment.
 
 ## Temporary imagery
 
